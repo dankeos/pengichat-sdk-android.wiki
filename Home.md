@@ -3,7 +3,7 @@ Welcome to the pengichat-sdk-android wiki!
 # Manual integration
 
 ## 1. Download and import modules
-For manual integration download these files and import every one like android module in your project.
+For manual integration download these files and import every one like new android module in your project.
 
 [PengiChatSdk android core module](https://drive.google.com/file/d/1UFaV6xJFK9Z9g2HNHm2o8rysTT_bxN-B/view?usp=sharing)
 
@@ -45,4 +45,40 @@ buildscript {
 **Example**:
 `include ':app',':chat-sdk-firebase-adapter',':chat-sdk-core'`
 
+## 3 In your app level build.gradle file
+### 3.1 Inside your "android { }" tag add:
 
+    compileOptions {
+       sourceCompatibility JavaVersion.VERSION_1_8
+       targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+**Example**:
+
+    android {
+    compileSdkVersion 28
+    buildToolsVersion '27.0.3'
+    defaultConfig {
+        applicationId "co.keos.exampleapp"
+        minSdkVersion 16
+        targetSdkVersion 28
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+        //For new codes version
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_1_8
+            targetCompatibility JavaVersion.VERSION_1_8
+        }
+
+    }
+
+### 3.2 
