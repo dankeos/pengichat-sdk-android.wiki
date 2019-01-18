@@ -81,11 +81,15 @@ buildscript {
 
     }
 
-### 3.2 In your repositories tag add:
+### 3.2 In your repositories tag add the Emojiicon library repository:
 
 `maven { url "https://dl.bintray.com/hani-momanii/maven"}`
 
+
 **Example**:
+
     repositories {
-    maven { url "https://dl.bintray.com/hani-momanii/maven"}
+        maven {
+            url "https://dl.bintray.com/hani-momanii/maven"
+        }
     }
