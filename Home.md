@@ -81,4 +81,11 @@ buildscript {
 
     }
 
-### 3.2 
+### 3.2 In your repositories tag add:
+
+`maven { url "https://dl.bintray.com/hani-momanii/maven"}`
+
+**Example**:
+    repositories {
+    maven { url "https://dl.bintray.com/hani-momanii/maven"}
+    }
