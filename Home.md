@@ -17,16 +17,21 @@ For manual integration download these files and import every one like new androi
 
 **Example**:
 
-buildscript {  
+    buildscript {  
 
-     dependencies {
+        repositories {
+            //Make sure these lines are present
+            jcenter()
+            mavenCentral()
+        }
 
-         classpath 'com.android.tools.build:gradle:3.1.2'
-         classpath 'com.google.gms:google-services:4.0.1'
+        dependencies {
+            //Make sure these lines are present
+            classpath 'com.android.tools.build:gradle:3.1.2'
+            classpath 'com.google.gms:google-services:4.0.1'
+        }
 
-     }
-
-}
+    }
 
 ### 2.2 In your gradle.properties paste these 
 
@@ -140,3 +145,11 @@ Compile the sdk module to be used
 Reads the google-services configuration file
 
     apply plugin: 'com.google.gms.google-services'
+
+## 4 Build your chat sdk resources
+## 5 Prepare your app for the next
+## 6 Build your MainActivity.java
+## 7 Build your ChatActivity.java
+## 8 Build your MessageListAdapter.java 
+## 9 Build your Messages Holders
+## 10 Build UtilsForApp.java to improve user experience and keep the order
