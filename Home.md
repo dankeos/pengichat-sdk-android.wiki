@@ -153,3 +153,4 @@ Reads the google-services configuration file
 ## 8 Build your MessageListAdapter.java 
 ## 9 Build your Messages Holders
 ## 10 Build UtilsForApp.java to improve user experience and keep the order
+## 11 Some final changes ready to go
