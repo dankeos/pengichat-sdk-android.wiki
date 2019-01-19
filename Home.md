@@ -132,3 +132,11 @@ Add Firebase dependency
 
 ***
 
+Compile the sdk module to be used
+
+    api project(path: ':chat-sdk-firebase-adapter')
+
+### 3.4 Add google services plugin at the end of the file
+Reads the google-services configuration file
+
+    apply plugin: 'com.google.gms.google-services'
