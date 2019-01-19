@@ -9,9 +9,8 @@ For manual integration download these files and import every one like new androi
 
 [PengiChatSdk android firebase module](https://drive.google.com/file/d/1sa9YZL4NmNZhvQCrnUmrPWL5nScsv7EM/view?usp=sharing)
 
-***
 
-## 2. Root project modifications
+## 2. Root project files modifications
 ### 2.1 In your project root build.gradle file at the buildscript in your dependencies add:
 
 `classpath 'com.google.gms:google-services:4.0.1'`
@@ -81,7 +80,7 @@ buildscript {
 
     }
 
-### 3.2 In your repositories tag add the Emojiicon library repository:
+### 3.2 In your "repositories{}" tag add the Emojiicon library repository:
 
 `maven { url "https://dl.bintray.com/hani-momanii/maven"}`
 
@@ -93,3 +92,43 @@ buildscript {
             url "https://dl.bintray.com/hani-momanii/maven"
         }
     }
+
+### 3.3 In your "dependencies {}" tag add some libraries used by the sdk
+If you use appcompat:
+
+`implementation 'com.android.support:appcompat-v7:'+ project.ANDROID_SUPPORT_VERSION`
+
+***
+
+For the main chat activity that uses ConstraintLayout:
+
+`implementation 'com.android.support.constraint:constraint-layout:1.1.3'`
+
+***
+
+For some visual chat sdk components
+
+`api 'com.android.support:recyclerview-v7:' + project.ANDROID_SUPPORT_VERSION`
+
+***
+
+For EmojiCompat used by the chat to show emoticons correctly 
+
+    implementation "com.android.support:support-emoji:" + project.ANDROID_SUPPORT_VERSION
+    implementation "com.android.support:support-emoji-appcompat:"+ project.ANDROID_SUPPORT_VERSION
+    implementation "com.android.support:support-emoji-bundled:"+ project.ANDROID_SUPPORT_VERSION
+
+***
+
+Supernova Emoji library to improve user experience
+
+    implementation 'hani.momanii.supernova_emoji_library:supernova-emoji-library:0.0.2'
+
+***
+
+Add Firebase dependency
+
+    implementation 'com.google.firebase:firebase-core:16.0.1'
+
+***
+
