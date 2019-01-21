@@ -147,7 +147,7 @@ Reads the google-services configuration file
     apply plugin: 'com.google.gms.google-services'
 
 ## 4 Prepare your app for the next
-1. Download your "google-services.json" file from Pengi or ask for it to Keos. 
+1. Download your "google-services.json" file from Pengi or ask for it to Keos and paste this file at your app level folder. 
 2. Create a new package called "**chat**" at your MainActivity.java level file package.
 3. Inside your **chat package** create a new class file called "**ChatActivity.java**"
 4. Inside your **chat package** create a new class file called "**MessageListAdapter.java**"
