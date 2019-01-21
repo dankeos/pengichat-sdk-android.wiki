@@ -146,7 +146,31 @@ Reads the google-services configuration file
 
     apply plugin: 'com.google.gms.google-services'
 
-## 4 Build your chat sdk resources
+## 4 Build your chat sdk resources and user interface. Make this changes in app "res" folder (app/src/main/res). 
+### 4.1 In your drawable folder:
+Create a new file called "**rounded_rectangle_green.xml**" and paste this:
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle" >
+
+    <!-- View background color -->
+    <solid
+        android:color="#46B74F" >
+    </solid>
+
+    <!-- The radius makes the corners rounded -->
+    <corners
+        android:radius="20dp">
+    </corners>
+    </shape>
+
+***
+Create a new file called "**rounded_rectangle_orange.xml**" and paste this:
+
+
+
+
 ## 5 Prepare your app for the next
 ## 6 Build your MainActivity.java
 ## 7 Build your ChatActivity.java
