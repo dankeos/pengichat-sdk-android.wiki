@@ -477,6 +477,23 @@ Now you should create the "**popup_window.xml**" file and paste this:
 
     </RelativeLayout>
 
+### 4.3 In your "menu" folder (if res/menu not exist create it first). Create a new file called "**chatmenu.xml**" for the close chat button and paste this:
+
+**Make sure your package name or the path to your ChatActivity is correct**
+
+    <menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="co.keos.exampleapp.chat.ChatActivity" >
+
+    <item
+        android:id="@+id/close_chat"
+        android:title="@string/exitbutton_chat_text"
+        app:showAsAction="ifRoom"/>
+
+    </menu>
+
+
 
 ## 5 Prepare your app for the next
 ## 6 Build your MainActivity.java
