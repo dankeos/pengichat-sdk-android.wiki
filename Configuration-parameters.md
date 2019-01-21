@@ -1,1 +1,0 @@
-Here we explain some configuration parameters
