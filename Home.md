@@ -234,7 +234,7 @@ Paste the main chat trigger button to your main activity, just inside your root 
         app:layout_constraintTop_toTopOf="parent" />
  
 ***
-Create a new file called "**activity_message_list.xml**" for the main chat activity layout and paste this:
+Create a new resource layout file called "**activity_message_list.xml**" for the main chat activity layout and paste this:
 
     <?xml version="1.0" encoding="utf-8"?>
     <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -327,7 +327,7 @@ Create a new file called "**activity_message_list.xml**" for the main chat activ
 
 ***
 
-Create a new file called "**item_message_received.xml**" for the received messages and paste this:
+Create a new resource layout file called "**item_message_received.xml**" for the received messages and paste this:
 
     <?xml version="1.0" encoding="utf-8"?>
     <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -385,7 +385,7 @@ Create a new file called "**item_message_received.xml**" for the received messag
 
 ***
 
-Create a new file called "**item_message_sent.xml**" for the sent messages and paste this:
+Create a new resource layout file called "**item_message_sent.xml**" for the sent messages and paste this:
 
     <?xml version="1.0" encoding="utf-8"?>
     <android.support.constraint.ConstraintLayout
@@ -439,7 +439,7 @@ Create a new file called "**item_message_sent.xml**" for the sent messages and p
 
 ***
 
-Now you should create the "**popup_window.xml**" file and paste this:
+Now you should create the "**popup_window.xml**" resource layout file and paste this:
 
     <?xml version="1.0" encoding="utf-8"?>
     <RelativeLayout
@@ -523,7 +523,7 @@ In your "values/strings.xml" file paste this:
 
  
 ***
-In your "values/styles.xml" file paste this at the <resources><style> TAG:
+In your "values/styles.xml" file paste this inside the <resources><style> TAG:
 
 `<item name="android:windowActionBar">true</item>`
 
@@ -942,7 +942,7 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
 
     }
 
-**Note that you should implement all previous methods an this activity to your chat may to work**
+**Note that you should implement all previous methods and every step to your chat may to work, if you are having errors please ignore them until the end**
 
 ## 7 Prepare your MessageListAdapter.java 
 ### 7.1 The imports:
