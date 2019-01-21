@@ -150,11 +150,11 @@ Reads the google-services configuration file
 1. Download your "google-services.json" file from Pengi or ask for it to Keos. 
 2. Paste the "google-services.json" file at your app level folder. 
 3. Create a new package called "**chat**" at your MainActivity.java level file package.
-4. Inside your **chat package** create a new class file called "**ChatActivity.java**"
-5. Inside your **chat package** create a new class file called "**MessageListAdapter.java**"
-6. Inside your **chat package** create a new class file called "**ReceivedMessageHolder.java**"
-7. Inside your **chat package** create a new class file called "**SentMessageHolder.java**"
-8. Inside your **chat package** create a new class file called "**UtilsForApp.java**"
+4. Inside your **chat package** create a new class file called "**ChatActivity.java**" extends from Activity.
+5. Inside your **chat package** create a new class file called "**MessageListAdapter.java**" extends from  RecyclerView.Adapter.
+6. Inside your **chat package** create a new class file called "**ReceivedMessageHolder.java**" extends from  RecyclerView.ViewHolder.
+7. Inside your **chat package** create a new class file called "**SentMessageHolder.java**" extends from RecyclerView.ViewHolder
+8. Inside your **chat package** create a new class file called "**UtilsForApp.java**" 
 
 ## 5 Build your chat sdk resources and user interface. Make this changes in app "res" folder (app/src/main/res). 
 ### 5.1 In your drawable folder:
