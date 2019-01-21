@@ -168,6 +168,21 @@ Create a new file called "**rounded_rectangle_green.xml**" and paste this:
 ***
 Create a new file called "**rounded_rectangle_orange.xml**" and paste this:
 
+    <?xml version="1.0" encoding="utf-8"?>
+    <shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle" >
+
+    <!-- View background color -->
+    <solid
+        android:color="#FF6E00" >
+    </solid>
+
+    <!-- The radius makes the corners rounded -->
+    <corners
+        android:radius="20dp">
+    </corners>
+    </shape>
+
 
 
 
