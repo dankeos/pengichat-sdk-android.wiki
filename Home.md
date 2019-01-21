@@ -182,9 +182,47 @@ Create a new file called "**rounded_rectangle_orange.xml**" and paste this:
         android:radius="20dp">
     </corners>
     </shape>
+### 4.2 In your "layout" folder make this changes:
 
+In your **activity_main.xml** or your **main activity layout** paste the chat button that will be the trigger for the conversations between agent and client:
 
+Add an id to your root main layout TAG (ConstraintLayout, LinearLayout or another):
 
+`android:id="@+id/mainConstraintLayout" `
+
+**Example**
+Your main or root tag most to be like this:
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:id="@+id/mainConstraintLayout">
+
+***
+Paste the main chat trigger button to your main activity, just inside your root tag.
+
+<Button
+        android:id="@+id/chatButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/agent_chat_online"
+        android:textAlignment="center"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+ 
 
 ## 5 Prepare your app for the next
 ## 6 Build your MainActivity.java
