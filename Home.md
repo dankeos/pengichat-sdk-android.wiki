@@ -582,25 +582,25 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
      * @version 1.0
      */
     public class ChatActivity extends Activity{
-    private static final String TAG = "ChatActivity";
-    private EmojiconEditText textFieldChat;
-    @SuppressLint("StaticFieldLeak")
-    private static PengiFunctions chatFunctions;
-    private boolean hold = false;
-    private RecyclerView mMessageRecycler;
-    private static MessageListAdapter mMessageAdapter;
-    private static List<Message> messageList;
-    private TextView welcomeContainer;
-    private Activity mActivity;
-    EmojiconTextView textView;
-    View rootView;
-    ImageView submitButton;
-    ImageView emojiImageView;
-    boolean isClosingChatOnPause;
-    boolean isClosingChatOnDestroy;
-    boolean chatLoad = false;
-    Toolbar tb;
-    int mainChatLayoutContainer;
+        private static final String TAG = "ChatActivity";
+        private EmojiconEditText textFieldChat;
+        @SuppressLint("StaticFieldLeak")
+        private static PengiFunctions chatFunctions;
+        private boolean hold = false;
+        private RecyclerView mMessageRecycler;
+        private static MessageListAdapter mMessageAdapter;
+        private static List<Message> messageList;
+        private TextView welcomeContainer;
+        private Activity mActivity;
+        EmojiconTextView textView;
+        View rootView;
+        ImageView submitButton;
+        ImageView emojiImageView;
+        boolean isClosingChatOnPause;
+        boolean isClosingChatOnDestroy;
+        boolean chatLoad = false;
+        Toolbar tb;
+        int mainChatLayoutContainer;
 
     /**
      * Here we should setup the chat listeners and initialize the most important methods
@@ -943,7 +943,440 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
 **Note that you should implement all previous methods an this activity to your chat may to work**
 
 ## 7 Prepare your MessageListAdapter.java 
+### 7.1 The imports:
+
+    import android.support.v7.widget.RecyclerView;
+    import android.view.LayoutInflater;
+    import android.view.View;
+    import android.view.ViewGroup;
+    import java.util.List;
+    import co.chatsdk.chat.Message;
+
+    /*Make sure you are importing "R" from your application package*/
+    import co.keos.exampleapp.R;
+
+### 7.2 The class should be like this:
+
+
+    /**
+     * This class helps with the chat messages and place these where correspond according the
+     * view and the holder.
+     *
+     * @author Daniel Durán Schütz. danielduran@keos.co
+     * @version 1.0
+     */
+    public class MessageListAdapter extends RecyclerView.Adapter {
+        private static final String TAG = "MessageListAdapter";
+        private static final int VIEW_TYPE_MESSAGE_SENT = 1;
+        private static final int VIEW_TYPE_MESSAGE_RECEIVED = 2;
+
+        private List<Message> mMessageList;
+
+    /**
+     * Class constructor. sets the messages list
+     * @param messageList List<Message> with the messages
+     */
+    MessageListAdapter(List<Message> messageList) {
+        mMessageList = messageList;
+    }
+
+    /**
+     * Get the total of messages
+     * @return int message quantity
+     */
+    @Override
+    public int getItemCount() {
+        return mMessageList.size();
+    }
+
+    /**
+     * Determines the appropriate ViewType according to the sender of the message.
+     *
+     * @param position int, the item position number
+     * @return int with the kind of message
+     */
+    @Override
+    public int getItemViewType(int position) {
+        Message message = mMessageList.get(position);
+        if (message.getChannelChat().equals("cliente")) {
+            // If the current user is the sender of the message
+            return VIEW_TYPE_MESSAGE_SENT;
+        } else {
+            // If some other user sent the message
+            return VIEW_TYPE_MESSAGE_RECEIVED;
+        }
+    }
+
+    /**
+     * Inflates the appropriate layout according to the ViewType.
+     *
+     * @param parent ViewGroup parent view with default value.
+     * @param viewType int with the kind of view defined.
+     * @return the agreed MessegeHolder (Sent or Received).
+     */
+    @Override
+    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View view;
+        if (viewType == VIEW_TYPE_MESSAGE_SENT) {
+            view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_message_sent, parent, false);
+            return new SentMessageHolder(view);
+        } else if (viewType == VIEW_TYPE_MESSAGE_RECEIVED) {
+            view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_message_received, parent, false);
+            return new ReceivedMessageHolder(view);
+        }
+        return null;
+    }
+
+    /**
+     * Passes the message object to a ViewHolder so that 1the contents can be bound to UI.
+     *
+     * @param holder of type RecyclerView.ViewHolder with the holder
+     * @param position int, to be used for the message position.
+     */
+    @Override
+    public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
+        Message message = mMessageList.get(position);
+        switch (holder.getItemViewType()) {
+            case VIEW_TYPE_MESSAGE_SENT:
+                ((SentMessageHolder) holder).bind(message);
+                break;
+            case VIEW_TYPE_MESSAGE_RECEIVED:
+                ((ReceivedMessageHolder) holder).bind(message);
+        }
+    }
+
+    }
+
+
 ## 8 Prepare your Messages Holders
-## 9 Prepare UtilsForApp.java to improve user experience and keep the order
+### 8.1 Edit your "**ReceivedMessageHolder.java**"
+
+**Paste the imports**
+
+    import android.support.v7.widget.RecyclerView;
+    import android.view.View;
+    import android.widget.TextView;
+    import co.chatsdk.chat.Message;
+
+    /*Make sure you are importing "R" from your correct package */
+    import co.keos.exampleapp.R;
+
+**Your class should looks like this **
+
+    /**
+     * The class helps to set the values of the message objects to according view, in this case the received messages.
+     *
+     * @author Daniel Durán Schütz. danielduran@keos.co
+     * @version 1.0
+     */
+    class ReceivedMessageHolder extends RecyclerView.ViewHolder {
+        private static final String TAG ="ReceivedMessageHolder";
+        private TextView messageText, timeText, nameText;
+
+        /**
+         * Sets the views
+         * @param itemView the xml layout for the received message
+         */
+        ReceivedMessageHolder(View itemView) {
+            super(itemView);
+            messageText = itemView.findViewById(R.id.text_message_body);
+            timeText = itemView.findViewById(R.id.text_message_time);
+            nameText = itemView.findViewById(R.id.text_message_name);
+        }
+
+        /**
+         * Set the values time, name and message to according views
+         * @param message Message with the message object
+         */
+        void bind(Message message) {
+            //Sets the message text to according view.
+            messageText.setText(message.getMessageChat());
+
+            // Format the stored timestamp into a readable String using method.
+            timeText.setText(message.getTimeChat());
+
+            //Sets the name of the sender
+            nameText.setText(message.getNameChat());
+        }
+    }
+
+### 8.2 Edit your "**SentMessageHolder.java**"
+
+**Paste the imports**
+
+    import android.support.v7.widget.RecyclerView;
+    import android.view.View;
+    import android.widget.TextView;
+    import co.chatsdk.chat.Message;
+
+    /*Make sure you are importing "R" from your correct package */
+    import co.keos.exampleapp.R;
+
+**Your class should looks like this **
+
+    /**
+     * The class helps to set the values of the message objects to according view, in this case the sent messages.
+     *
+     * @author Daniel Durán Schütz. danielduran@keos.co
+     * @version 1.0
+     */
+    class SentMessageHolder extends RecyclerView.ViewHolder {
+        private static final String TAG ="SentMessageHolder";
+        private TextView messageText, timeText;
+
+        /**
+         * Sets the views
+         * @param itemView the xml layout for the sent message.
+         */
+        SentMessageHolder(View itemView) {
+            super(itemView);
+            messageText = itemView.findViewById(R.id.text_message_body);
+            timeText = itemView.findViewById(R.id.text_message_time);
+        }
+
+        /**
+         * //Set the values of the time and the message to according views
+         * @param message Message with the message object
+         */
+        void bind(Message message) {
+            //Sets the message
+            messageText.setText(message.getMessageChat());
+
+            // Format the stored timestamp into a readable String using method.
+            timeText.setText(message.getTimeChat());
+        }
+    }
+
+## 9 Prepare UtilsForApp.java to improve the user experience and keep the order
+
+**Imports first**
+
+    import android.annotation.SuppressLint;
+    import android.app.Activity;
+    import android.app.TaskStackBuilder;
+    import android.content.Intent;
+    import android.os.Build;
+    import android.support.annotation.Nullable;
+    import android.support.annotation.RequiresApi;
+    import android.support.text.emoji.EmojiCompat;
+    import android.support.text.emoji.bundled.BundledEmojiCompatConfig;
+    import android.support.v4.app.NavUtils;
+    import android.util.Log;
+    import android.view.Gravity;
+    import android.view.LayoutInflater;
+    import android.view.View;
+    import android.view.ViewGroup;
+    import android.widget.Button;
+    import android.widget.ImageView;
+    import android.widget.PopupWindow;
+    import android.widget.TextView;
+
+    /*Make sure you import "R" from your application package*/
+    import co.keos.exampleapp.R;
+
+    import hani.momanii.supernova_emoji_library.Actions.EmojIconActions;
+    import hani.momanii.supernova_emoji_library.Helper.EmojiconEditText;
+    import static android.content.Context.LAYOUT_INFLATER_SERVICE;
+
+**The class should looks like this:**
+
+    /**
+     * This class helps with utilities methods to improve the user experience and order the source code
+     * of the main app.
+     *
+     * @author Daniel Durán Schütz. danielduran@keos.co
+     * @version 1.0
+     */
+    public class UtilsForApp{
+        private static final String TAG = "UtilsForApp";
+        private static PopupWindow mPopupWindow;
+        private static Button closeButton;
+        private static Activity activity;
+        private static Button continueChatButton;
+
+
+        /**
+         * Setups the popup main config.
+         *
+         * @param context of type Activity, contains the activity where the popUp will be.
+         * @param toShowOn of type ConstraintLayout in this case. This is the layout where the popUp
+         *                 will be or the rootComponent.
+         * @param popUpMessage String with the message that you want to show in the TextView of the PopUp.
+         */
+        private static void setUpPopUpConfig(Activity context, int toShowOn, String popUpMessage){
+            activity = context;
+            // Get the widgets reference from XML layout
+            View layoutChat = activity.findViewById(toShowOn);
+
+            // Initialize a new instance of LayoutInflater service
+            LayoutInflater inflater = (LayoutInflater) activity.getSystemService(LAYOUT_INFLATER_SERVICE);
+
+            // Inflate the custom layout/view
+            View customView = inflater.inflate(R.layout.popup_window, null);
+
+            // Initialize a new instance of popup window
+            mPopupWindow = new PopupWindow(
+                customView,
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            );
+
+            // Set an elevation value for popup window
+            // Call requires API level 21
+            if(Build.VERSION.SDK_INT>=21){
+                mPopupWindow.setElevation(5.0f);
+            }
+
+            // Get a reference for the custom view close button
+            closeButton = customView.findViewById(R.id.ib_close);
+            continueChatButton = customView.findViewById(R.id.continuarButton);
+
+            // Finally, show the popup window at the center location of root relative layout
+            mPopupWindow.showAtLocation(layoutChat, Gravity.CENTER,0,0);
+            TextView textViewPopUp = customView.findViewById(R.id.tv);
+            textViewPopUp.setText(popUpMessage);
+
+        }
+
+
+        /**
+         * Setups the close popUp button visibility and click listener.
+         * @param navigateUp boolean, if true the user returns to the previous activity.
+         */
+        private static void setUpClosePopUpButton(boolean navigateUp){
+            closeButton.setVisibility(View.VISIBLE);
+            closeButton.setOnClickListener(view -> {
+                closePopUpWindow();
+                if(navigateUp){navigateUp(activity);}
+
+            });
+        }
+
+
+        /**
+         * Setups the continue button for PopUp and sets the click listener
+         */
+        private static void setContinuePopUpButton(){
+            continueChatButton.setVisibility(View.VISIBLE);
+            continueChatButton.setOnClickListener(v -> closePopUpWindow());
+        }
+
+
+        /**
+         * This method helps in the open pop up event, install the popUp and sets if an exit button is
+         * placed or not. This method is used in the mainActivity for standard messages and notifications.
+         *
+         * @param context The activity where the popUp will be shown.
+         * @param popUpMessage The string message for the user.
+         * @param toShowOn The layout component or root view.
+         * @param showExitButton boolean, if true the close button is installed.
+         */
+        public static void openPopUpWindow(Activity context, String popUpMessage, int toShowOn, boolean showExitButton){
+            setUpPopUpConfig(context,toShowOn,popUpMessage);
+            if(showExitButton){
+                setUpClosePopUpButton(false);
+            }
+        }
+
+        /**
+         * This method helps in the open pop up event, install the popUp and sets if an exit button is
+         * placed or not and if we want to show the continue button-. This method is used when the chat is
+         * in progress to show some default system messages.
+         *
+         * @param context The Actvity context where the popUp will be.
+         * @param popUpMessage the string message to show
+         * @param toShowOn int, The layout root component.
+         * @param navigateUp boolean, if the user came back to previous activity or not. Used when the
+         *                   chat is closed
+         * @param isCloseChatAction boolean, if the user wants to close the chat.
+         */
+        public static void openPopUpWindow(Activity context, String popUpMessage, int toShowOn, boolean navigateUp, boolean isCloseChatAction){
+            setUpPopUpConfig(context,toShowOn, popUpMessage);
+            if(isCloseChatAction){
+                setContinuePopUpButton();
+            }
+            if(navigateUp){
+                setUpClosePopUpButton(true);
+            }
+        }
+
+        /**
+         * Close the popUp component using mPopupWindow.
+         */
+        public static void closePopUpWindow(){
+            mPopupWindow.dismiss();
+        }
+
+        /**
+         * Method used to come back to previous activity
+         * @param context Activity, the previous activity to go.
+         */
+        private static void navigateUp(Activity context) {
+            final Intent upIntent = NavUtils.getParentActivityIntent(context);
+            if (NavUtils.shouldUpRecreateTask(context, upIntent) || context.isTaskRoot()) {
+                TaskStackBuilder.create(context).addNextIntentWithParentStack(upIntent).startActivities();
+            } else {
+                NavUtils.navigateUpTo(context, upIntent);
+            }
+        }
+
+        /**
+         * Init the Emoji compatibility
+         * @param context the Activity context. Should be the main chat activity
+         */
+        @RequiresApi(api = Build.VERSION_CODES.O)
+        public static void initEmojiCompat(Activity context) {
+            final EmojiCompat.Config config;
+            config = new BundledEmojiCompatConfig(context);
+            config.setReplaceAll(true)
+                .registerInitCallback(new EmojiCompat.InitCallback() {
+                    @Override
+                    public void onInitialized() {
+                        Log.e("appflow", "EmojiCompat onInitialized::" + TAG);
+                    }
+
+                    @Override
+                    public void onFailed(@Nullable Throwable throwable) {
+                        Log.e("appflow", "EmojiCompat onFailed:: " + throwable + " " + TAG);
+                    }
+                });
+            EmojiCompat.init(config);
+        }
+
+        /**
+         * Setups the functionality to get more icons and improve the user experience for that.
+         *
+         * @param context The Activity context. Should be the main chat activity.
+         * @param rootView The Layout component root view.
+         * @param textFieldChat the TextView of type EmojiconEditText from the library Emojicon.
+         * @param emojiImageView ImageView that will be working like button to show the icons panel.
+         */
+        @SuppressLint("ClickableViewAccessibility")
+        public static void initEmojiIcons(Activity context, View rootView, EmojiconEditText textFieldChat, ImageView emojiImageView){
+            EmojIconActions emojIcon;
+            emojIcon = new EmojIconActions(context, rootView, textFieldChat, emojiImageView);
+            emojIcon.setIconsIds(R.drawable.ic_action_keyboard, R.drawable.smiley);
+            emojIcon.setKeyboardListener(new EmojIconActions.KeyboardListener() {
+                @Override
+                public void onKeyboardOpen() {}
+
+                @Override
+                public void onKeyboardClose() {}
+            });
+
+            emojiImageView.setOnTouchListener((view, motionEvent) -> {
+                // Open and show the SuperNova-Emoji keyboard.
+                emojIcon.ShowEmojIcon();
+                return false;
+            });
+            emojiImageView.setOnClickListener(view -> emojIcon.ShowEmojIcon());
+
+        }
+
+    }
+
+
 ## 10 Prepare your MainActivity.java
 ## 11 Some final changes ready to go
