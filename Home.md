@@ -158,7 +158,7 @@ Reads the google-services configuration file
 
 ## 5 Build your chat sdk resources and user interface. Make this changes in app "res" folder (app/src/main/res). 
 ### 5.1 In your drawable folder:
-Create a new file called "**rounded_rectangle_green.xml**" and paste this:
+Create a new drawable resource file called "**rounded_rectangle_green.xml**" and paste this:
 
     <?xml version="1.0" encoding="utf-8"?>
     <shape xmlns:android="http://schemas.android.com/apk/res/android"
@@ -176,7 +176,7 @@ Create a new file called "**rounded_rectangle_green.xml**" and paste this:
     </shape>
 
 ***
-Create a new file called "**rounded_rectangle_orange.xml**" and paste this:
+Create a new drawable resource file called "**rounded_rectangle_orange.xml**" and paste this:
 
     <?xml version="1.0" encoding="utf-8"?>
     <shape xmlns:android="http://schemas.android.com/apk/res/android"
