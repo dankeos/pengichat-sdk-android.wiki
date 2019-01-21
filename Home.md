@@ -146,8 +146,12 @@ Reads the google-services configuration file
 
     apply plugin: 'com.google.gms.google-services'
 
-## 4 Build your chat sdk resources and user interface. Make this changes in app "res" folder (app/src/main/res). 
-### 4.1 In your drawable folder:
+## 4 Prepare your app for the next
+
+
+
+## 5 Build your chat sdk resources and user interface. Make this changes in app "res" folder (app/src/main/res). 
+### 5.1 In your drawable folder:
 Create a new file called "**rounded_rectangle_green.xml**" and paste this:
 
     <?xml version="1.0" encoding="utf-8"?>
@@ -182,7 +186,7 @@ Create a new file called "**rounded_rectangle_orange.xml**" and paste this:
         android:radius="20dp">
     </corners>
     </shape>
-### 4.2 In your "layout" folder make this changes:
+### 5.2 In your "layout" folder make this changes:
 
 In your **activity_main.xml** or your **main activity layout** paste the chat button that will be the trigger for the conversations between agent and client:
 
@@ -477,7 +481,7 @@ Now you should create the "**popup_window.xml**" file and paste this:
 
     </RelativeLayout>
 
-### 4.3 In your "menu" folder (if res/menu not exist create it first). Create a new file called "**chatmenu.xml**" for the close chat button and paste this:
+### 5.3 In your "menu" folder (if res/menu not exist create it first). Create a new file called "**chatmenu.xml**" for the close chat button and paste this:
 
 **Make sure your package name or the path to your ChatActivity is correct**
 
@@ -493,9 +497,47 @@ Now you should create the "**popup_window.xml**" file and paste this:
 
     </menu>
 
+### 5.4 In your values folder make these changes:
+In your "values/strings.xml" file paste this:
+
+    <string name="agent_chat_online">Chat online</string>
+    <string name="helloBusiness">Hi! MyApplication use PengiChat SDK for android. Try it free! See how your customers and your company can use it for different purposes: customer care, technical support, sales and much more....</string>
+    <string name="write_your_message">Write your message</string>
+    <string name="pengi_welcome_message">Welcome message</string>
+    <string name="name_from">John Doe</string>
+    <string name="hi_from">hi man, how are you?</string>
+    <string name="time_from">11:40</string>
+    <string name="hello_sent">hello, hello!</string>
+    <string name="time_sent">11:40</string>
+    <string name="sample_popup_text">This is a sample popup window.</string>
+    <string name="closebutton_text">Exit</string>
+    <string name="continuebutton_text">Continue chat</string>
+    <string name="exitbutton_chat_text">Close chat</string>
+    <string name="me_from_text">Me</string>
+
+ 
+***
+In your "values/styles.xml" file paste this at the <resources><style> TAG:
+
+`<item name="android:windowActionBar">true</item>`
+
+Example:
+
+    <resources>
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        **<item name="android:windowActionBar">true</item>**
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+    </resources>
 
 
-## 5 Prepare your app for the next
+
+
+
 ## 6 Build your MainActivity.java
 ## 7 Build your ChatActivity.java
 ## 8 Build your MessageListAdapter.java 
