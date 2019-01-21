@@ -538,13 +538,44 @@ Example:
     </style>
     </resources>
 
+## 6 Prepare your ChatActivity.java file
+### 6.1 Copy and paste the imports
+
+    import android.annotation.SuppressLint;
+    import android.app.Activity;
+    import android.os.Build;
+    import android.os.Bundle;
+    import android.support.annotation.Nullable;
+    import android.support.annotation.RequiresApi;
+    import android.support.v7.widget.LinearLayoutManager;
+    import android.support.v7.widget.RecyclerView;
+    import android.view.Menu;
+    import android.view.MenuItem;
+    import android.view.View;
+    import android.widget.ImageView;
+    import android.widget.TextView;
+    import android.widget.Toast;
+    import android.widget.Toolbar;
+    import java.util.List;
+
+**Make sure you import these**
+
+    import co.chatsdk.chat.ChatActionsCallback;
+    import co.chatsdk.chat.Message;
+    import co.chatsdk.firebase.generalfunc.PengiFunctions;
+    import hani.momanii.supernova_emoji_library.Helper.EmojiconEditText;
+    import hani.momanii.supernova_emoji_library.Helper.EmojiconTextView;
+
+**Make sure you import the "R" from your correct package: in my case the package is "co.keos.exampleapp"**
+
+    import co.keos.exampleapp.R;
 
 
 
 
-## 6 Build your MainActivity.java
-## 7 Build your ChatActivity.java
-## 8 Build your MessageListAdapter.java 
-## 9 Build your Messages Holders
-## 10 Build UtilsForApp.java to improve user experience and keep the order
+
+## 7 Prepare your MessageListAdapter.java 
+## 8 Prepare your Messages Holders
+## 9 Prepare UtilsForApp.java to improve user experience and keep the order
+## 10 Prepare your MainActivity.java
 ## 11 Some final changes ready to go
