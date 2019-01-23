@@ -232,7 +232,14 @@ Paste the main chat trigger button to your main activity, just inside your root 
         app:layout_constraintTop_toTopOf="parent" />
  
 ***
-Create a new resource layout file called "**activity_message_list.xml**" for the main chat activity layout and paste this:
+Create a new resource layout file called "**activity_message_list.xml**" for the main chat activity layout.
+
+In this tutorial, we'll create a dedicated activity to host our messages. Let's call it MessageListActivity. The primary component in this activity is a RecyclerView that fills most of the screen. To keep ahead of the curve, a ConstraintLayout will be used as the root ViewGroup.
+
+In addition to displaying message history, chat UIs typically allow the user to send messages through a chatbox. We'll position this chatbox at the bottom of the screen using constraints. This will anchor it to the soft input keyboard that pops up when the user types.
+
+`/layout/activity_message_list.xml`
+
 
     <?xml version="1.0" encoding="utf-8"?>
     <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
