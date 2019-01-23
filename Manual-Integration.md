@@ -601,6 +601,7 @@ Example:
     </resources>
 
 ## 6 Prepare your ChatActivity.java file
+
 ### 6.1 Copy and paste the imports
 
     import android.annotation.SuppressLint;
@@ -852,6 +853,9 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
      * Helps to show correctly the new messages on recycler view.
      */
     public void synchronizeMessage(){
+        /*
+        Remember to instantiate a RecyclerView and a MessageListAdapter with a list of messages.
+        */
         mMessageAdapter = new MessageListAdapter(messageList);
         mMessageRecycler.scrollToPosition(messageList.size() - 1);
         mMessageRecycler.setAdapter(mMessageAdapter);
@@ -1001,6 +1005,21 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
 **Note that you should implement all previous methods and every step to your chat may to work, if you are having errors please ignore them until the end**
 
 ## 7 Prepare your MessageListAdapter.java 
+
+**Creating an Adapter for the RecyclerView**
+
+Populate the RecyclerView with the above XML items by creating an adapter that extends RecyclerView.Adapter. This adapter will accomplish three things:
+
+1. Store a list of messages
+2. Determine whether a message is sent or received
+3. Inflate the appropriate layout within RecyclerView.
+
+But before venturing any further, we need a list of messages!
+
+Engineering a backend for real-time messaging is managed by SDK modules. 
+
+Now, let's create an adapter and name it MessageListAdapter. It will hold a List of Messages that will be displayed within a RecyclerView.
+
 ### 7.1 The imports:
 
     import android.support.v7.widget.RecyclerView;
@@ -1105,6 +1124,18 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
     }
 
 
+
+By default, an adapter requires at least one `RecyclerView.ViewHolder`. It is a layout that can be inflated and bound by the objects it holds. In our case, two ViewHolders are needed:
+
+1. SentMessageHolder to hold messages that "I" sent
+2. ReceivedMessageHolder to hold messages that “I” have received from others
+
+We'll write these to be private inner classes of MessageListAdapter.
+
+Each ViewHolder holds member views that can be bound to particular information contained in a message. For example, TextView messageText binds to a message’s content, while nameText binds to the name of a message’s sender.
+
+We implement a bind(object) method within the ViewHolder class. This gives view binding to the ViewHolder class rather than to onBindViewHolder. It therefore produces cleaner code amidst multiple ViewHolders and ViewTypes. It also allows us to add easily OnClickListeners, if necessary.
+
 ## 8 Prepare your Messages Holders
 ### 8.1 Edit your "**ReceivedMessageHolder.java**"
 
@@ -1155,6 +1186,18 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
     }
 
 ### 8.2 Edit your "**SentMessageHolder.java**"
+
+SentMessageHolder will be identical except that it will not have nameText and profileImage.
+
+Once you complete ViewHolder, turn back to the adapter and override the necessary methods to
+
+1. Obtain a message from MessageList
+2. Determine whether it is a sent message or a received message
+3. Inflate the appropriate layout for the ViewHolder
+4. Pass the message to the ViewHolder for binding
+
+Implementing this process is standard for most types of adapters, and pretty self-explanatory; therefore, we'll show the code for the full adapter without further explanation.
+
 
 **Paste the imports**
 
