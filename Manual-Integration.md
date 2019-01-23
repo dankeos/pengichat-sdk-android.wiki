@@ -330,6 +330,18 @@ In addition to displaying message history, chat UIs typically allow the user to 
 
     </android.support.constraint.ConstraintLayout>
 
+
+This creates two elements:
+
+1. A flexible chatbox that expands according to the length of the message being typed
+2. A RecyclerView that designates the remaining space to past messages
+
+It will look like the following image:
+
+![activity_message_list.xml](https://blog.sendbird.com/hs-fs/hubfs/Imported_Blog_Media/device-2017-04-04-141938.png?width=270&height=430&name=device-2017-04-04-141938.png)
+
+
+
 ***
 
 Create a new resource layout file called "**item_message_received.xml**" for the received messages and paste this:
