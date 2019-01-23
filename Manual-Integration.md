@@ -217,6 +217,12 @@ Create a new drawable resource file called "**rounded_rectangle_green.xml**":
     </corners>
     </shape>
 
+
+You can appropriately position the other TextViews using constraints. Be sure to create two more constraints before moving on:
+
+1. Be sure to set your root layout’s height to wrap_content, so it can accommodate messages containing a single line and messages containing more than a single line
+2. Set the message body’s max_width to an appropriate threshold. Without this constraint, the chat bubble will fill the entire screen's width, and will look clumsy.
+
 ### 5.2 In your "layout" folder make this changes:
 
 In your **activity_main.xml** or your **main activity layout** paste the chat button that will be the trigger for the conversations between agent and client:
@@ -370,8 +376,9 @@ It will look like the following image:
 
 
 ***
+Now let's apply this model to both the received and sent messages.
 
-Create a new resource layout file called "**item_message_received.xml**" for the received messages and paste this:
+Create a new resource layout file called "**item_message_received.xml**" for the received messages:
 
     <?xml version="1.0" encoding="utf-8"?>
     <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
