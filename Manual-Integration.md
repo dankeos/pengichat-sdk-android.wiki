@@ -31,7 +31,7 @@ For manual integration download these files and import every one like new androi
 
     }
 
-### 2.2 In your gradle.properties paste these 
+### 2.2 Put in your gradle.properties 
 
     MIN_SDK = 16
     ANDROID_BUILD_TARGET_SDK_VERSION = 25
@@ -175,7 +175,7 @@ To create the above image, we must first create a chat bubble in an XML file. On
 3. Align the text
 
 
-Create a new drawable resource file called "**rounded_rectangle_orange.xml**" and paste this:
+Create a new drawable resource file called "**rounded_rectangle_orange.xml**":
 
     <?xml version="1.0" encoding="utf-8"?>
     <shape xmlns:android="http://schemas.android.com/apk/res/android"
@@ -225,7 +225,7 @@ You can appropriately position the other TextViews using constraints. Be sure to
 
 ### 5.2 In your "layout" folder make this changes:
 
-In your **activity_main.xml** or your **main activity layout** paste the chat button that will be the trigger for the conversations between agent and client:
+Put in your **activity_main.xml** or your **main activity layout** the chat button that will be the trigger for the conversations between agent and client:
 
 Add an id to your root main layout TAG (ConstraintLayout, LinearLayout or another):
 
@@ -244,7 +244,7 @@ Your main or root tag most to be like this:
     android:id="@+id/mainConstraintLayout">
 
 ***
-Paste the main chat trigger button to your main activity, just inside your root tag.
+The main chat trigger button to your main activity, just put inside your root tag.
 
     <Button
         android:id="@+id/chatButton"
@@ -445,7 +445,7 @@ This produces the following image for received messages.
 
 For sent messages, align the chat bubble to the right, and remove the sender's name and profile image.
 
-Create a new resource layout file called "**item_message_sent.xml**" for the sent messages and paste this:
+Create a new resource layout file called "**item_message_sent.xml**" for the sent messages:
 
     <?xml version="1.0" encoding="utf-8"?>
     <android.support.constraint.ConstraintLayout
@@ -499,7 +499,7 @@ Create a new resource layout file called "**item_message_sent.xml**" for the sen
 
 ***
 
-Now you should create the "**popup_window.xml**" resource layout file and paste this:
+Now you should create the "**popup_window.xml**" resource layout file:
 
     <?xml version="1.0" encoding="utf-8"?>
     <RelativeLayout
@@ -547,7 +547,7 @@ Now you should create the "**popup_window.xml**" resource layout file and paste 
 
     </RelativeLayout>
 
-### 5.3 In your "menu" folder (if res/menu not exist create it first). Create a new file called "**chatmenu.xml**" for the close chat button and paste this:
+### 5.3 In your "menu" folder (if res/menu not exist create it first). Create a new file called "**chatmenu.xml**" for the close chat button:
 
 **Make sure your package name or the path to your ChatActivity is correct**
 
@@ -564,7 +564,7 @@ Now you should create the "**popup_window.xml**" resource layout file and paste 
     </menu>
 
 ### 5.4 In your values folder make these changes:
-In your "values/strings.xml" file paste this:
+In your "values/strings.xml" file:
 
     <string name="agent_chat_online">Chat online</string>
     <string name="helloBusiness">Hi! MyApplication use PengiChat SDK for android. Try it free! See how your customers and your company can use it for different purposes: customer care, technical support, sales and much more....</string>
@@ -583,7 +583,7 @@ In your "values/strings.xml" file paste this:
 
  
 ***
-In your "values/styles.xml" file paste this inside the <resources><style> TAG:
+In your "values/styles.xml" file put this inside the <resources><style> TAG:
 
 `<item name="android:windowActionBar">true</item>`
 
@@ -602,7 +602,7 @@ Example:
 
 ## 6 Prepare your ChatActivity.java file
 
-### 6.1 Copy and paste the imports
+### 6.1 Put your imports
 
     import android.annotation.SuppressLint;
     import android.app.Activity;
@@ -1139,7 +1139,7 @@ We implement a bind(object) method within the ViewHolder class. This gives view 
 ## 8 Prepare your Messages Holders
 ### 8.1 Edit your "**ReceivedMessageHolder.java**"
 
-**Paste the imports**
+**The imports**
 
     import android.support.v7.widget.RecyclerView;
     import android.view.View;
@@ -1199,7 +1199,7 @@ Once you complete ViewHolder, turn back to the adapter and override the necessar
 Implementing this process is standard for most types of adapters, and pretty self-explanatory; therefore, we'll show the code for the full adapter without further explanation.
 
 
-**Paste the imports**
+**The imports**
 
     import android.support.v7.widget.RecyclerView;
     import android.view.View;
@@ -1507,12 +1507,12 @@ Implementing this process is standard for most types of adapters, and pretty sel
     int mainLayout;
     //END-Used by PengiChatSDK
 
-### 10.4 At your onCreate method paste this:
+### 10.4 At your onCreate method:
 
     //sdk init vars
     initMainVars();
 
-### 10.5 If you did already override these methods only paste the according code and new methods too, make sure that nothing is missing:
+### 10.5 If you did already override these methods only copy and paste the according code and new methods too, make sure that nothing is missing:
 
     /**
      * Init the main vars  SDK initialize
