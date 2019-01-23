@@ -434,7 +434,16 @@ Create a new resource layout file called "**item_message_received.xml**" for the
 
     </android.support.constraint.ConstraintLayout>
 
+This produces the following image for received messages.
+
+![received](https://blog.sendbird.com/hs-fs/hubfs/Imported_Blog_Media/Screen-Shot-2017-04-04-at-5_25_31-PM-1.png?width=720&height=118&name=Screen-Shot-2017-04-04-at-5_25_31-PM-1.png)
+
+
 ***
+
+**Sent Messages**
+
+For sent messages, align the chat bubble to the right, and remove the sender's name and profile image.
 
 Create a new resource layout file called "**item_message_sent.xml**" for the sent messages and paste this:
 
