@@ -146,7 +146,7 @@ Reads the google-services configuration file
 
 ## 4 Prepare your app for the next
 1. Download your "google-services.json" file from Pengi or ask for it to Keos. 
-2. Paste the "google-services.json" file at your app level folder. 
+2. Move the "google-services.json" file at your app level folder. 
 3. Create a new package called "**chat**" at your MainActivity.java level file package.
 4. Inside your **chat package** create a new class file called "**ChatActivity.java**" extends from Activity.
 5. Inside your **chat package** create a new class file called "**MessageListAdapter.java**" extends from  RecyclerView.Adapter.
@@ -573,13 +573,9 @@ Example:
 ### 6.2 Class changes
 Make sure your ChatActivity extends of Activity. Your ChatActivity should looks like this:
 
-
     /**
      * This class is the main chat activity, here is where the client and the agent will
      * match and they will talk
-     *
-     * @author Daniel Durán Schütz. danielduran@keos.co
-     * @version 1.0
      */
     public class ChatActivity extends Activity{
         private static final String TAG = "ChatActivity";
@@ -961,9 +957,6 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
     /**
      * This class helps with the chat messages and place these where correspond according the
      * view and the holder.
-     *
-     * @author Daniel Durán Schütz. danielduran@keos.co
-     * @version 1.0
      */
     public class MessageListAdapter extends RecyclerView.Adapter {
         private static final String TAG = "MessageListAdapter";
@@ -1067,9 +1060,6 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
 
     /**
      * The class helps to set the values of the message objects to according view, in this case the received messages.
-     *
-     * @author Daniel Durán Schütz. danielduran@keos.co
-     * @version 1.0
      */
     class ReceivedMessageHolder extends RecyclerView.ViewHolder {
         private static final String TAG ="ReceivedMessageHolder";
@@ -1118,9 +1108,6 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
 
     /**
      * The class helps to set the values of the message objects to according view, in this case the sent messages.
-     *
-     * @author Daniel Durán Schütz. danielduran@keos.co
-     * @version 1.0
      */
     class SentMessageHolder extends RecyclerView.ViewHolder {
         private static final String TAG ="SentMessageHolder";
@@ -1185,9 +1172,6 @@ Make sure your ChatActivity extends of Activity. Your ChatActivity should looks 
     /**
      * This class helps with utilities methods to improve the user experience and order the source code
      * of the main app.
-     *
-     * @author Daniel Durán Schütz. danielduran@keos.co
-     * @version 1.0
      */
     public class UtilsForApp{
         private static final String TAG = "UtilsForApp";
