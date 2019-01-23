@@ -156,24 +156,25 @@ Reads the google-services configuration file
 
 ## 5 Build your chat sdk resources and user interface. Make this changes in app "res" folder (app/src/main/res). 
 ### 5.1 In your drawable folder:
-Create a new drawable resource file called "**rounded_rectangle_green.xml**" and paste this:
 
-    <?xml version="1.0" encoding="utf-8"?>
-    <shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle" >
+**Creating a list item for each message**
 
-    <!-- View background color -->
-    <solid
-        android:color="#46B74F" >
-    </solid>
+Use a separate XML file to define the layout of each item (i.e. message) for ListViews and RecyclerViews. It is common practice for each message to contain the sender’s name, their profile image, and a timestamp.
 
-    <!-- The radius makes the corners rounded -->
-    <corners
-        android:radius="20dp">
-    </corners>
-    </shape>
+![individualMessages](https://blog.sendbird.com/hs-fs/hubfs/Imported_Blog_Media/Screen-Shot-2017-04-04-at-5_09_24-PM.png?width=536&height=192&name=Screen-Shot-2017-04-04-at-5_09_24-PM.png)
 
-***
+Since the chat bubble's alignment typically indicates the message's owner, it could be redundant to display the sender's profile image and name for every message. In the above image, for example, the right-aligned chat bubble indicates that it belongs to the sender, so we need not include the image or name. Most chat clients choose to discard these components altogether. We will do the same by creating two different ViewHolder's:
+
+1. SentMessageHolder for messages that “I” have sent
+2. ReceivedMessageHolder for messages sent by others
+
+To create the above image, we must first create a chat bubble in an XML file. Once again, this is surprisingly simple:
+
+1. Set a rounded rectangle as the background for TextView
+2. Adjust the paddings
+3. Align the text
+
+
 Create a new drawable resource file called "**rounded_rectangle_orange.xml**" and paste this:
 
     <?xml version="1.0" encoding="utf-8"?>
@@ -190,6 +191,32 @@ Create a new drawable resource file called "**rounded_rectangle_orange.xml**" an
         android:radius="20dp">
     </corners>
     </shape>
+
+
+We now have a handsome chat bubble housing the message.
+
+![roundedOrange](https://blog.sendbird.com/hs-fs/hubfs/Imported_Blog_Media/Screen-Shot-2017-04-04-at-5_19_36-PM.png?width=271&height=69&name=Screen-Shot-2017-04-04-at-5_19_36-PM.png)
+
+***
+
+Create a new drawable resource file called "**rounded_rectangle_green.xml**":
+
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle" >
+
+    <!-- View background color -->
+    <solid
+        android:color="#46B74F" >
+    </solid>
+
+    <!-- The radius makes the corners rounded -->
+    <corners
+        android:radius="20dp">
+    </corners>
+    </shape>
+
 ### 5.2 In your "layout" folder make this changes:
 
 In your **activity_main.xml** or your **main activity layout** paste the chat button that will be the trigger for the conversations between agent and client:
